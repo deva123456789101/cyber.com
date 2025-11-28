@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Security & Cyber Crime - Phishing Site & Secure Site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ----------------------------------------------------------
+   GLOBAL THEME
+------------------------------------------------------------*/
+:root {
+    --bg:#05060a;
+    --card:#11131aee;
+    --glass:rgba(255,255,255,0.08);
+    --text:white;
+    --primary:#00e1ff;
+    --success:#00ffb3;
+    --danger:#ff3b3b;
+    --warning:#ffb02e;
+    --glow:#00f0ff44;
+    --radius:14px;
+    --transition:0.35s ease;
+}
+
+body {
+    margin:0;
+    background:radial-gradient(circle at top, #0a0f1a, #05060a);
+    font-family:"Segoe UI", system-ui, sans-serif;
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* ----------------------------------------------------------
+   BASIC STRUCTURE
+------------------------------------------------------------*/
+.page {
+    display:none;
+    min-height:100vh;
+    padding:25px;
+}
+
+.page.active {
+    display:block;
+    animation:fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+h1 {
+    text-align:center;
+    font-size:2.2rem;
+    margin-bottom:25px;
+    color:var(--primary);
+    text-shadow:0 0 15px var(--glow);
+}
+
+/* ----------------------------------------------------------
+   CARD STYLES
+------------------------------------------------------------*/
+.card {
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:25px;
+    width:100%;
+    max-width:450px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 20px #000000aa;
+    border:1px solid var(--glass);
+    transition:var(--transition);
+}
+
+.card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 0 25px var(--glow);
+}
+
+.container {
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+    margin-top:25px;
+}
+
+/* ----------------------------------------------------------
+   INPUTS & BUTTONS
+------------------------------------------------------------*/
+input {
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border:none;
+    border-radius:var(--radius);
+    background:#0c0f15;
+    color:white;
+    font-size:1rem;
+    box-shadow:inset 0 0 10px #000;
+}
+
+button {
+    margin-top:12px;
+    width:100%;
+    padding:12px;
+    font-size:1rem;
+    font-weight:bold;
+    border:none;
+    border-radius:var(--radius);
+    cursor:pointer;
+    transition:var(--transition);
+}
+
+.btn-danger { background:var(--danger); }
+.btn-safe { background:var(--success); color:black; }
+.btn-info { background:var(--primary); }
+
+button:hover { transform:scale(1.03); }
+
+/* ----------------------------------------------------------
+   PASSWORD STRENGTH BAR
+------------------------------------------------------------*/
+.strength-bar {
+    height:12px;
+    background:#222;
+    border-radius:8px;
+    margin-top:8px;
+}
+
+.strength-fill {
+    height:100%;
+    width:0%;
+    background:red;
+    border-radius:8px;
+    transition:width 0.3s ease, background 0.3s ease;
+}
+
+/* ----------------------------------------------------------
+   STATUS & ERROR MESSAGES
+------------------------------------------------------------*/
+.error { color:var(--danger); font-weight:bold; }
+.warn { color:var(--warning); font-weight:bold; }
+.ok { color:var(--success); font-weight:bold; }
+
+/* ----------------------------------------------------------
+   PHISHING PAGE
+------------------------------------------------------------*/
+#fakeWarningPage {
+    background:#200000;
+    animation:flash 1.6s infinite alternate;
+}
+
+@keyframes flash {
+    from { background:#260000; }
+    to { background:#000; }
+}
+
+.fake-box {
+    max-width:600px;
+    margin:auto;
+    margin-top:90px;
+    padding:30px;
+    background:#350000;
+    border-radius:var(--radius);
+    border:2px solid var(--danger);
+    box-shadow:0 0 30px red;
+    text-align:center;
+}
+
+/* ----------------------------------------------------------
+   SUCCESS PAGE
+------------------------------------------------------------*/
+.success-box {
+    max-width:600px;
+    margin:auto;
+    margin-top:90px;
+    padding:30px;
+    background:#002a18;
+    border-radius:var(--radius);
+    box-shadow:0 0 25px #00ffb3aa;
+    text-align:center;
+}
+
+.shield {
+    font-size:90px;
+    animation:shieldGlow 1.8s infinite alternate;
+}
+
+@keyframes shieldGlow {
+    from { text-shadow:0 0 15px #00ffb3; }
+    to { text-shadow:0 0 35px #00ffb3; }
+}
+
+.footer {
+    text-align:center;
+    font-size:1.2rem;
+    color:var(--primary);
+    margin-top:50px;
+}
+
+/* ----------------------------------------------------------
+   PAGE FOOTER
+------------------------------------------------------------*/
+footer {
+    background-color: #0a0f1a;
+    padding: 20px;
+    color: white;
+    font-size: 1rem;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+
+<!-- ======================================================================
+     PAGE 1: MAIN LOGIN SIMULATION
+========================================================================= -->
+<div id="mainPage" class="page active">
+    <h1>CYBER SECURITY & CYBER CRIME - PHISHING SITE & SECURE SITE</h1>
+
+    <div class="container">
+
+        <!-- FAKE LOGIN -->
+        <div class="card">
+            <h2 style="color:var(--danger);">❌ Phishing Login (HTTP)</h2>
+
+            <input id="fakeUser" placeholder="Email (must end with @gmail.com)">
+            <input id="fakePass" type="password" placeholder="Password">
+            <div class="strength-bar"><div id="fakeStrength" class="strength-fill"></div></div>
+
+            <button class="btn-danger" onclick="fakeLogin()">Login (Unsafe)</button>
+            <button class="btn-info" onclick="resetFake()">Reset</button>
+            <p id="fakeError" class="error"></p>
+
+            <h3>Stolen Data Log</h3>
+            <div id="stolenData" style="background:#000;padding:10px;border-radius:var(--radius);">
+                No stolen data yet...
+            </div>
+        </div>
+
+        <!-- SECURE LOGIN -->
+        <div class="card">
+            <h2 style="color:var(--primary);">🔐 Secure Login (HTTPS)</h2>
+
+            <input id="secUser" placeholder="Email (must end with @gmail.com)">
+            <input id="secPass" type="password" placeholder="Password">
+            <div class="strength-bar"><div id="secStrength" class="strength-fill"></div></div>
+
+            <input id="otpInput" placeholder="Enter OTP">
+
+            <button class="btn-info" onclick="sendOTP()">Send OTP</button>
+            <button class="btn-safe" onclick="secureLogin()">Login Securely</button>
+            <button class="btn-danger" onclick="resetSecure()">Reset</button>
+
+            <p id="secureError" class="error"></p>
+            <div id="secureStatus"></div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ======================================================================
+     PAGE 2: FAKE WARNING
+========================================================================= -->
+<div id="fakeWarningPage" class="page">
+    <div class="fake-box">
+        <h1 style="color:red;">⚠ PHISHING DETECTED!</h1>
+        <p class="warn">Your credentials were captured by a fake website.</p>
+
+        <p id="stolenInfo" style="font-size:18px;margin-top:20px;"></p>
+
+        <button class="btn-danger" onclick="showPage('mainPage')">Return to Safety</button>
+    </div>
+</div>
+
+<!-- ======================================================================
+     PAGE 3: SECURE SUCCESS
+========================================================================= -->
+<div id="successPage" class="page">
+    <div class="success-box">
+        <div class="shield">🛡️</div>
+        <h1 style="color:var(--success);">Login Secured Successfully</h1>
+        <p>Your information was encrypted & protected using modern cyber protocols.</p>
+        <button class="btn-safe" onclick="showPage('mainPage')">Go Back</button>
+    </div>
+</div>
+
+<!-- ======================================================================
+     ADVANCED JAVASCRIPT
+========================================================================= -->
+<script>
+/* Page switching */
+function showPage(id) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+/* Gmail rule */
+const isGmail = email => email.toLowerCase().endsWith("@gmail.com");
+
+/* --------------------------------------------------------------------
+   ADVANCED PASSWORD STRENGTH SYSTEM
+-------------------------------------------------------------------- */
+function calcStrength(pwd) {
+    let score = 0;
+
+    const rules = [
+        /.{8,}/,        // length
+        /[A-Z]/,        // uppercase
+        /[a-z]/,        // lowercase
+        /[0-9]/,        // numbers
+        /[^A-Za-z0-9]/  // special chars
+    ];
+
+    rules.forEach(rule => { if (rule.test(pwd)) score += 20; });
+
+    return score;
+}
+
+function updateStrengthBar(pwd, id) {
+    const bar = document.getElementById(id);
+    const score = calcStrength(pwd);
+
+    bar.style.width = score + "%";
+    bar.style.background =
+        score < 40 ? "red" :
+        score < 70 ? "orange" :
+        score < 90 ? "yellow" :
+        "lime";
+}
+
+fakePass.addEventListener("input", () => updateStrengthBar(fakePass.value, "fakeStrength"));
+secPass.addEventListener("input", () => updateStrengthBar(secPass.value, "secStrength"));
+
+/* --------------------------------------------------------------------
+   FAKE LOGIN (PHISHING SIMULATION)
+-------------------------------------------------------------------- */
+function fakeLogin() {
+    if (!isGmail(fakeUser.value)) {
+        fakeError.textContent = "❌ Email must end with @gmail.com";
+        return;
+    }
+
+    fakeError.textContent = "";
+
+    stolenData.innerHTML = `${fakeUser.value} • ${fakePass.value}`;
+    stolenInfo.innerHTML = `
+        <strong>Captured Email:</strong> ${fakeUser.value}<br>
+        <strong>Captured Password:</strong> ${fakePass.value}
+    `;
+
+    showPage("fakeWarningPage");
+}
+
+function resetFake() {
+    fakeUser.value = "";
+    fakePass.value = "";
+    fakeStrength.style.width = "0%";
+    stolenData.innerHTML = "No stolen data yet...";
+    fakeError.textContent = "";
+}
+
+/* --------------------------------------------------------------------
+   SECURE LOGIN + OTP SYSTEM
+-------------------------------------------------------------------- */
+let OTP = null;
+
+function sendOTP() {
+    if (!isGmail(secUser.value)) {
+        secureError.textContent = "❌ Email must end with @gmail.com";
+        return;
+    }
+
+    secureError.textContent = "";
+
+    OTP = Math.floor(100000 + Math.random() * 900000);
+    alert("Your OTP is: " + OTP); // simulate secure delivery
+}
+
+function secureLogin() {
+    if (!isGmail(secUser.value)) {
+        secureError.textContent = "❌ Email must end with @gmail.com";
+        return;
+    }
+
+    if (otpInput.value != OTP) {
+        secureStatus.innerHTML = "<p class='warn'>⚠ Wrong OTP</p>";
+        return;
+    }
+
+    secureStatus.innerHTML = "<p class='ok'>Decrypting…</p>";
+
+    setTimeout(() => {
+        showPage("successPage");
+    }, 1200);
+}
+
+function resetSecure() {
+    secUser.value = "";
+    secPass.value = "";
+    otpInput.value = "";
+    secStrength.style.width = "0%";
+    secureStatus.innerHTML = "";
+    secureError.textContent = "";
+}
+
+</script>
+
+<!-- FOOTER -->
+<footer>
+    <p>Done by                   <br>T.DEVAMANI<br>S.AAHIL<br>S.LATHEEF</p>
+</footer>
+
+</body>
+</html>
